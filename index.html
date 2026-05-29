@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catflix LMS</title>
+    <link rel="preconnect" href="https://img.youtube.com" />
+    <link rel="stylesheet" href="styles.css?v=4" />
+  </head>
+  <body>
+    <header class="topbar" aria-label="주요 메뉴">
+      <a class="brand" href="#home" aria-label="Catflix 홈">CATFLIX</a>
+      <nav class="navlinks" aria-label="카테고리">
+        <a href="#home">홈</a>
+        <a href="#lessons">강의</a>
+        <a href="#roadmap">로드맵</a>
+        <a href="#my-learning">내 학습</a>
+      </nav>
+      <div class="top-actions">
+        <label class="search" aria-label="강의 검색">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="고양이 입문 검색" autocomplete="off" />
+        </label>
+        <button class="profile-button" type="button" aria-label="프로필">초보집사</button>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-backdrop" role="img" aria-label="고양이 입문 강의 대표 이미지"></div>
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <p class="eyebrow">신규 집사 필수 코스</p>
+          <h1 id="heroTitle">처음 만나는<br />고양이 생활</h1>
+          <p class="hero-copy">
+            입양 전 준비부터 함께 사는 현실적인 단점까지, 꼭 봐야 할 핵심 강의를 한 번에 이어보세요.
+          </p>
+          <div class="hero-meta" aria-label="코스 정보">
+            <span>총 4강</span>
+            <span>입문 난이도</span>
+            <span>체크리스트 포함</span>
+          </div>
+          <div class="hero-actions">
+            <button class="primary-action" type="button" data-play-first>
+              <span aria-hidden="true">▶</span>
+              바로 학습
+            </button>
+            <a class="secondary-action" href="#roadmap">학습 순서 보기</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="dashboard" id="my-learning" aria-labelledby="dashboardTitle">
+        <div>
+          <p class="section-kicker">내 학습</p>
+          <h2 id="dashboardTitle">오늘의 진행 상황</h2>
+        </div>
+        <div class="stats" aria-label="학습 통계">
+          <article>
+            <strong id="completedCount">0</strong>
+            <span>완료 강의</span>
+          </article>
+          <article>
+            <strong id="progressPercent">0%</strong>
+            <span>전체 진도</span>
+          </article>
+          <article>
+            <strong>입문</strong>
+            <span>현재 레벨</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="lesson-section" id="lessons" aria-labelledby="lessonTitle">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Catflix Originals</p>
+            <h2 id="lessonTitle">초보집사 추천 강의</h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="강의 필터">
+            <button class="active" type="button" data-filter="all">전체</button>
+            <button type="button" data-filter="adoption">입양 전</button>
+            <button type="button" data-filter="basics">기초</button>
+            <button type="button" data-filter="reality">현실 점검</button>
+          </div>
+        </div>
+        <div class="lesson-row" id="lessonRow" aria-live="polite"></div>
+      </section>
+
+      <section class="roadmap" id="roadmap" aria-labelledby="roadmapTitle">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">학습 로드맵</p>
+            <h2 id="roadmapTitle">입양 전부터 함께 살기까지</h2>
+          </div>
+        </div>
+        <ol class="roadmap-list" id="roadmapList"></ol>
+      </section>
+
+      <section class="checklist" aria-labelledby="checklistTitle">
+        <div>
+          <p class="section-kicker">집사 준비도</p>
+          <h2 id="checklistTitle">강의 보며 체크하기</h2>
+        </div>
+        <div class="check-grid">
+          <label><input type="checkbox" /> 사료와 물그릇 위치 정하기</label>
+          <label><input type="checkbox" /> 화장실과 모래 준비하기</label>
+          <label><input type="checkbox" /> 병원과 예방접종 알아보기</label>
+          <label><input type="checkbox" /> 숨숨집과 스크래처 마련하기</label>
+        </div>
+      </section>
+    </main>
+
+    <dialog class="player-modal" id="playerModal" aria-labelledby="modalTitle">
+      <div class="modal-shell">
+        <button class="close-button" type="button" data-close aria-label="닫기">×</button>
+        <div class="video-frame" id="videoFrame"></div>
+        <div class="modal-info">
+          <div>
+            <p class="section-kicker" id="modalCategory">강의</p>
+            <h2 id="modalTitle">강의 제목</h2>
+            <p id="modalDescription"></p>
+          </div>
+          <button class="complete-button" type="button" id="completeButton">학습 완료</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="app.js?v=4"></script>
+  </body>
+</html>
